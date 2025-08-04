@@ -1,0 +1,985 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LifePoint - نظام الاتصال عبر الأقمار الصناعية</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #2e7d32; /* أخضر غامق */
+            --secondary: #4caf50; /* أخضر فاتح */
+            --accent: #8bc34a; /* أخضر مصفر */
+            --beige: #f5f5dc; /* بيج */
+            --light-beige: #fafaf0; /* بيج فاتح */
+            --dark: #1a3c27; /* أخضر داكن جداً */
+            --text: #333;
+            --text-light: #666;
+            --border: #d1d5db;
+            --success: #388e3c;
+            --danger: #d32f2f;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Tajawal', sans-serif;
+        }
+        
+        body {
+            background-color: var(--light-beige);
+            color: var(--text);
+            line-height: 1.6;
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        /* التصميم العام */
+        header {
+            background: linear-gradient(135deg, var(--dark), var(--primary));
+            color: white;
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+        
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: white;
+        }
+        
+        .logo i {
+            color: var(--accent);
+            font-size: 1.5em;
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+        
+        .nav-links a {
+            color: rgba(255, 255, 255, 0.85);
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            padding: 8px 12px;
+            border-radius: 4px;
+        }
+        
+        .nav-links a:hover {
+            color: white;
+            background: rgba(255, 255, 255, 0.1);
+        }
+        
+        .account-btn {
+            background: var(--accent);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s;
+        }
+        
+        .account-btn:hover {
+            background: var(--secondary);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+        }
+        
+        .hero {
+            text-align: center;
+            padding: 100px 0 50px;
+            background: linear-gradient(rgba(26, 60, 39, 0.85), rgba(26, 60, 39, 0.9)), url('https://images.unsplash.com/photo-1536514498073-50e69d39c6cf?ixlib=rb-4.0.3&auto=format&fit=crop&w=1950&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            position: relative;
+        }
+        
+        .hero::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.4);
+            z-index: 1;
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 2;
+        }
+        
+        .hero h1 {
+            font-size: 2.8rem;
+            margin-bottom: 15px;
+            font-weight: 800;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+        }
+        
+        .tagline {
+            font-size: 1.8rem;
+            color: var(--accent);
+            font-weight: 600;
+            margin-bottom: 30px;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+        }
+        
+        .hero p {
+            font-size: 1.1rem;
+            max-width: 800px;
+            margin: 0 auto 30px;
+            color: rgba(255, 255, 255, 0.9);
+        }
+        
+        .btn {
+            display: inline-block;
+            background-color: var(--accent);
+            color: white;
+            padding: 12px 30px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        }
+        
+        .btn:hover {
+            background-color: var(--secondary);
+            transform: translateY(-3px);
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        /* قسم تفعيل الجهاز */
+        .activation {
+            padding: 40px 0;
+            background: white;
+            border-radius: 20px;
+            margin: -30px auto 30px;
+            max-width: 900px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            position: relative;
+            z-index: 2;
+        }
+        
+        .activation-header {
+            background: var(--primary);
+            color: white;
+            padding: 20px;
+            text-align: center;
+            border-radius: 20px 20px 0 0;
+        }
+        
+        .activation-body {
+            padding: 30px;
+        }
+        
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 25px;
+        }
+        
+        .form-group {
+            margin-bottom: 15px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--dark);
+            font-size: 0.95rem;
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 14px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: all 0.3s;
+            background: #f8f9fa;
+        }
+        
+        .form-control:focus {
+            border-color: var(--primary);
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(76, 175, 80, 0.2);
+        }
+        
+        /* لوحة التحكم */
+        .dashboard {
+            display: none;
+            padding: 40px 0;
+        }
+        
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 30px;
+        }
+        
+        .dashboard-section {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+            border: 1px solid var(--border);
+        }
+        
+        .section-title {
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            color: var(--dark);
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .device-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        
+        .info-card {
+            background: var(--light-beige);
+            padding: 15px;
+            border-radius: 10px;
+            border-left: 4px solid var(--primary);
+        }
+        
+        .info-card h4 {
+            font-size: 0.9rem;
+            color: var(--text-light);
+            margin-bottom: 5px;
+        }
+        
+        .info-card p {
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+        
+        .status-badge {
+            display: inline-block;
+            padding: 5px 12px;
+            background: #e8f5e9;
+            color: var(--success);
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+        
+        /* تتبع الجهاز */
+        .tracking {
+            margin-top: 25px;
+        }
+        
+        .coordinates {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            background: #e8f5e9;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 15px;
+        }
+        
+        .coordinate {
+            text-align: center;
+            padding: 15px;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+        }
+        
+        .coordinate h4 {
+            font-size: 0.9rem;
+            color: var(--text-light);
+            margin-bottom: 8px;
+        }
+        
+        .coordinate p {
+            font-weight: 700;
+            font-size: 1.2rem;
+            color: var(--primary);
+        }
+        
+        /* جهات الاتصال */
+        .contacts-section {
+            margin-top: 30px;
+        }
+        
+        .contact-form {
+            display: grid;
+            grid-template-columns: 1fr 1fr auto;
+            gap: 15px;
+            align-items: flex-end;
+        }
+        
+        @media (max-width: 768px) {
+            .contact-form {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        .contact-list {
+            margin-top: 25px;
+        }
+        
+        .contact-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px;
+            border-bottom: 1px solid var(--border);
+            transition: background 0.2s;
+            background: #f9f9f9;
+            border-radius: 8px;
+            margin-bottom: 10px;
+        }
+        
+        .contact-item:last-child {
+            border-bottom: none;
+        }
+        
+        .contact-item:hover {
+            background: #f0f0f0;
+        }
+        
+        .contact-info h4 {
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+        
+        .contact-actions {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .contact-actions button {
+            background: none;
+            border: none;
+            color: var(--danger);
+            cursor: pointer;
+            font-size: 1.1rem;
+            padding: 5px;
+            border-radius: 50%;
+            width: 32px;
+            height: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s;
+        }
+        
+        .contact-actions button:hover {
+            background: #ffebee;
+        }
+        
+        .contact-actions button.edit-btn {
+            color: var(--primary);
+        }
+        
+        .contact-actions button.edit-btn:hover {
+            background: #e8f5e9;
+        }
+        
+        /* قسم إدارة الاشتراك */
+        .subscription-section {
+            margin-top: 30px;
+            background: var(--light-beige);
+            border-radius: 15px;
+            padding: 25px;
+            border: 1px solid var(--border);
+        }
+        
+        .subscription-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .subscription-status {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .status-indicator {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background-color: var(--success);
+        }
+        
+        .subscription-details {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .subscription-card {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+            border: 1px solid var(--border);
+            text-align: center;
+        }
+        
+        .subscription-card h4 {
+            color: var(--text-light);
+            margin-bottom: 10px;
+        }
+        
+        .subscription-card p {
+            font-weight: 700;
+            font-size: 1.2rem;
+        }
+        
+        .upgrade-btn {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 10px 25px;
+            background: var(--primary);
+            color: white;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+        
+        .upgrade-btn:hover {
+            background: var(--dark);
+            transform: translateY(-3px);
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+        }
+        
+        /* قسم الدعم الفني */
+        .support-section {
+            margin-top: 30px;
+        }
+        
+        .support-options {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .support-card {
+            background: white;
+            border-radius: 10px;
+            padding: 25px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+            border: 1px solid var(--border);
+            transition: all 0.3s;
+        }
+        
+        .support-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .support-card i {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+        
+        .support-card h3 {
+            margin-bottom: 10px;
+            color: var(--dark);
+        }
+        
+        .support-card p {
+            color: var(--text-light);
+            margin-bottom: 15px;
+        }
+        
+        .support-card a {
+            color: var(--primary);
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .support-card a:hover {
+            text-decoration: underline;
+        }
+        
+        /* فوتر */
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 40px 0 20px;
+            text-align: center;
+            margin-top: 40px;
+        }
+        
+        .copyright {
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 0.9rem;
+        }
+        
+        /* الرسائل */
+        .alert {
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            display: none;
+            font-weight: 500;
+        }
+        
+        .alert-success {
+            background-color: #e8f5e9;
+            color: var(--success);
+            border-left: 4px solid var(--success);
+        }
+        
+        /* متجاوب */
+        @media (max-width: 768px) {
+            .nav-links {
+                width: 100%;
+                margin-top: 15px;
+                justify-content: center;
+            }
+            
+            .hero {
+                padding: 60px 0 30px;
+            }
+            
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            
+            .tagline {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- الهيدر -->
+    <header>
+        <div class="container">
+            <nav>
+                <div class="logo">
+                    <i class="fas fa-satellite"></i>
+                    <span>LifePoint</span>
+                </div>
+                <div class="nav-links">
+                    <a href="#activation">تفعيل الجهاز</a>
+                    <a href="#support">الدعم الفني</a>
+                    <a href="#" class="account-btn">
+                        <i class="fas fa-user-circle"></i> حسابي
+                    </a>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- الهيرو -->
+    <section class="hero">
+        <div class="container hero-content">
+            <h1>نظام الاتصال عبر الأقمار الصناعية</h1>
+            <div class="tagline">معك أينما كنت</div>
+            <p>حل متكامل للاتصال في المناطق النائية والطوارئ، يضمن لك التواصل الدائم مع العالم الخارجي</p>
+            <a href="#activation" class="btn">تفعيل جهازي الآن</a>
+        </div>
+    </section>
+
+    <!-- تفعيل الجهاز -->
+    <section id="activation" class="activation">
+        <div class="activation-header">
+            <h3><i class="fas fa-satellite"></i> تفعيل جهاز LifePoint</h3>
+            <p>أدخل الرقم التسلسلي لجهازك لبدء الاستخدام</p>
+        </div>
+        
+        <div class="activation-body">
+            <div id="activationAlert" class="alert alert-success">
+                <i class="fas fa-check-circle"></i> تم تفعيل الجهاز بنجاح! جارٍ تحويلك إلى لوحة التحكم...
+            </div>
+            
+            <div class="form-grid">
+                <div class="form-group">
+                    <label for="serialNumber">الرقم التسلسلي للجهاز</label>
+                    <input type="text" id="serialNumber" class="form-control" placeholder="مثال: LP-2023-12345">
+                </div>
+                
+                <div class="form-group">
+                    <label for="userName">اسم المستخدم</label>
+                    <input type="text" id="userName" class="form-control" placeholder="أدخل اسمك الكامل">
+                </div>
+            </div>
+            
+            <div class="form-grid">
+                <div class="form-group">
+                    <label for="userPhone">رقم الهاتف</label>
+                    <input type="tel" id="userPhone" class="form-control" placeholder="05XXXXXXXX">
+                </div>
+            </div>
+            
+            <button id="activateBtn" class="btn" style="width: 100%; background-color: var(--primary);">
+                <i class="fas fa-plug"></i> تفعيل الجهاز
+            </button>
+        </div>
+    </section>
+
+    <!-- لوحة التحكم (ستظهر بعد التفعيل) -->
+    <section id="dashboard" class="dashboard">
+        <div class="container">
+            <div class="dashboard-grid">
+                <div class="dashboard-section">
+                    <h2 class="section-title"><i class="fas fa-info-circle"></i> معلومات الجهاز</h2>
+                    
+                    <div class="device-info">
+                        <div class="info-card">
+                            <h4>الرقم التسلسلي</h4>
+                            <p id="deviceSerial">LP-2023-12345</p>
+                        </div>
+                        
+                        <div class="info-card">
+                            <h4>اسم المستخدم</h4>
+                            <p id="displayUserName">محمد أحمد</p>
+                        </div>
+                        
+                        <div class="info-card">
+                            <h4>حالة الجهاز</h4>
+                            <p><span class="status-badge">نشط</span></p>
+                        </div>
+                        
+                        <div class="info-card">
+                            <h4>حالة الاشتراك</h4>
+                            <p><span class="status-badge">نشط حتى 01/01/2025</span></p>
+                        </div>
+                    </div>
+                    
+                    <div class="tracking">
+                        <h3 class="section-title"><i class="fas fa-map-marker-alt"></i> تتبع الجهاز</h3>
+                        
+                        <div class="coordinates">
+                            <div class="coordinate">
+                                <h4>خط الطول</h4>
+                                <p>45.6789°</p>
+                            </div>
+                            
+                            <div class="coordinate">
+                                <h4>خط العرض</h4>
+                                <p>25.1234°</p>
+                            </div>
+                            
+                            <div class="coordinate">
+                                <h4>الارتفاع</h4>
+                                <p>125 م</p>
+                            </div>
+                            
+                            <div class="coordinate">
+                                <h4>آخر تحديث</h4>
+                                <p>10:45:23</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="dashboard-section contacts-section">
+                    <h2 class="section-title"><i class="fas fa-phone-alt"></i> جهات اتصال الطوارئ</h2>
+                    <p>أضف جهات الاتصال التي سيتم إخطارها في حالات الطوارئ</p>
+                    
+                    <div class="contact-form">
+                        <div class="form-group">
+                            <label>اسم جهة الاتصال</label>
+                            <input type="text" class="form-control" placeholder="مثال: الأب">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>رقم الهاتف</label>
+                            <input type="text" class="form-control" placeholder="مثال: +966123456789">
+                        </div>
+                        
+                        <button class="btn" style="background-color: var(--primary);">
+                            <i class="fas fa-plus"></i> إضافة
+                        </button>
+                    </div>
+                    
+                    <div class="contact-list">
+                        <div class="contact-item">
+                            <div class="contact-info">
+                                <h4>الأب</h4>
+                                <p>+966 123 456 789</p>
+                            </div>
+                            <div class="contact-actions">
+                                <button class="edit-btn"><i class="fas fa-edit"></i></button>
+                                <button><i class="fas fa-trash"></i></button>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-item">
+                            <div class="contact-info">
+                                <h4>مركز الطوارئ</h4>
+                                <p>911</p>
+                            </div>
+                            <div class="contact-actions">
+                                <button class="edit-btn"><i class="fas fa-edit"></i></button>
+                                <button><i class="fas fa-trash"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- قسم إدارة الاشتراك -->
+                <div class="dashboard-section">
+                    <h2 class="section-title"><i class="fas fa-crown"></i> إدارة الاشتراك</h2>
+                    
+                    <div class="subscription-section">
+                        <div class="subscription-header">
+                            <div class="subscription-status">
+                                <div class="status-indicator"></div>
+                                <h3>اشتراكك نشط</h3>
+                            </div>
+                            <div class="subscription-type">
+                                <span class="status-badge">باقة الاستخدام المتقدم</span>
+                            </div>
+                        </div>
+                        
+                        <div class="subscription-details">
+                            <div class="subscription-card">
+                                <h4>تاريخ البدء</h4>
+                                <p>01/01/2024</p>
+                            </div>
+                            
+                            <div class="subscription-card">
+                                <h4>تاريخ الانتهاء</h4>
+                                <p>01/01/2025</p>
+                            </div>
+                            
+                            <div class="subscription-card">
+                                <h4>نوع الاشتراك</h4>
+                                <p>سنوي</p>
+                            </div>
+                            
+                            <div class="subscription-card">
+                                <h4>الحالة</h4>
+                                <p style="color: var(--success);">نشط</p>
+                            </div>
+                        </div>
+                        
+                        <div style="text-align: center; margin-top: 25px;">
+                            <a href="#" class="upgrade-btn">ترقية الاشتراك</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- قسم الدعم الفني -->
+                <div id="support" class="dashboard-section support-section">
+                    <h2 class="section-title"><i class="fas fa-headset"></i> الدعم الفني</h2>
+                    <p>نحن هنا لمساعدتك على مدار الساعة. اختر طريقة التواصل المناسبة لك:</p>
+                    
+                    <div class="support-options">
+                        <div class="support-card">
+                            <i class="fas fa-phone-alt"></i>
+                            <h3>الدعم الهاتفي</h3>
+                            <p>تواصل مع فريق الدعم عبر الهاتف للحصول على مساعدة فورية</p>
+                            <a href="tel:920000123">
+                                <i class="fas fa-phone"></i> 920000123
+                            </a>
+                        </div>
+                        
+                        <div class="support-card">
+                            <i class="fas fa-comments"></i>
+                            <h3>الدعم المباشر</h3>
+                            <p>تواصل معنا عبر الدردشة المباشرة للحصول على مساعدة فورية</p>
+                            <a href="#">
+                                <i class="fas fa-comment"></i> بدء الدردشة
+                            </a>
+                        </div>
+                        
+                        <div class="support-card">
+                            <i class="fas fa-file-alt"></i>
+                            <h3>الأسئلة الشائعة</h3>
+                            <p>تصفح الأسئلة الشائعة والحلول السريعة للمشاكل الشائعة</p>
+                            <a href="#">
+                                <i class="fas fa-book"></i> تصفح الأسئلة
+                            </a>
+                        </div>
+                        
+                        <div class="support-card">
+                            <i class="fas fa-user-cog"></i>
+                            <h3>الدعم الفني المباشر</h3>
+                            <p>حجز موعد مع فني مختص لحل المشكلات الفنية المعقدة</p>
+                            <a href="#">
+                                <i class="fas fa-calendar-check"></i> حجز موعد
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- الفوتر -->
+    <footer>
+        <div class="container">
+            <div class="copyright">
+                <p>جميع الحقوق محفوظة &copy; 2023 LifePoint. تم التطوير بدقة لإنقاذ الأرواح</p>
+                <p>الدعم الفني: 920000123 | خدمة العملاء: 8001234567</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // تفعيل الجهاز
+        document.getElementById('activateBtn').addEventListener('click', function() {
+            const serial = document.getElementById('serialNumber').value;
+            const name = document.getElementById('userName').value;
+            const phone = document.getElementById('userPhone').value;
+            
+            if(serial && name && phone) {
+                // عرض رسالة النجاح
+                const alert = document.getElementById('activationAlert');
+                alert.style.display = 'block';
+                
+                // تحديث البيانات في لوحة التحكم
+                document.getElementById('deviceSerial').textContent = serial;
+                document.getElementById('displayUserName').textContent = name;
+                
+                // الانتقال إلى لوحة التحكم بعد تأخير
+                setTimeout(function() {
+                    document.getElementById('dashboard').style.display = 'block';
+                    document.getElementById('dashboard').scrollIntoView({behavior: 'smooth'});
+                    
+                    // توليد إحداثيات عشوائية للتتبع
+                    document.querySelector(".coordinate:nth-child(1) p").textContent = 
+                        (Math.random() * 180).toFixed(4) + "°";
+                        
+                    document.querySelector(".coordinate:nth-child(2) p").textContent = 
+                        (Math.random() * 90).toFixed(4) + "°";
+                        
+                    document.querySelector(".coordinate:nth-child(3) p").textContent = 
+                        Math.floor(Math.random() * 500) + " م";
+                }, 2000);
+            } else {
+                alert('يرجى ملء جميع الحقول المطلوبة');
+            }
+        });
+        
+        // محاكاة إضافة جهة اتصال
+        document.querySelector('.contact-form .btn').addEventListener('click', function() {
+            const nameInput = document.querySelector('.contact-form input:nth-child(1)');
+            const phoneInput = document.querySelector('.contact-form input:nth-child(2)');
+            
+            if(nameInput.value && phoneInput.value) {
+                const contactList = document.querySelector('.contact-list');
+                
+                const newContact = document.createElement('div');
+                newContact.className = 'contact-item';
+                newContact.innerHTML = `
+                    <div class="contact-info">
+                        <h4>${nameInput.value}</h4>
+                        <p>${phoneInput.value}</p>
+                    </div>
+                    <div class="contact-actions">
+                        <button class="edit-btn"><i class="fas fa-edit"></i></button>
+                        <button><i class="fas fa-trash"></i></button>
+                    </div>
+                `;
+                
+                contactList.prepend(newContact);
+                
+                // إضافة حدث للحذف للعنصر الجديد
+                newContact.querySelector('.contact-actions button:last-child').addEventListener('click', function() {
+                    if(confirm('هل أنت متأكد من حذف جهة الاتصال؟')) {
+                        newContact.remove();
+                    }
+                });
+                
+                // إضافة حدث للتعديل
+                newContact.querySelector('.edit-btn').addEventListener('click', function() {
+                    const newName = prompt('أدخل الاسم الجديد:', nameInput.value);
+                    const newPhone = prompt('أدخل رقم الهاتف الجديد:', phoneInput.value);
+                    
+                    if(newName && newPhone) {
+                        newContact.querySelector('h4').textContent = newName;
+                        newContact.querySelector('p').textContent = newPhone;
+                    }
+                });
+                
+                // تفريغ الحقول
+                nameInput.value = '';
+                phoneInput.value = '';
+            } else {
+                alert('يرجى ملء اسم جهة الاتصال ورقم الهاتف');
+            }
+        });
+        
+        // محاكاة حذف جهة اتصال
+        document.querySelectorAll('.contact-actions button:last-child').forEach(button => {
+            button.addEventListener('click', function() {
+                if(confirm('هل أنت متأكد من حذف جهة الاتصال؟')) {
+                    this.closest('.contact-item').remove();
+                }
+            });
+        });
+        
+        // محاكاة تعديل جهة اتصال
+        document.querySelectorAll('.edit-btn').forEach(button => {
+            button.addEventListener('click', function() {
+                const contactItem = this.closest('.contact-item');
+                const name = contactItem.querySelector('h4').textContent;
+                const phone = contactItem.querySelector('p').textContent;
+                
+                const newName = prompt('أدخل الاسم الجديد:', name);
+                const newPhone = prompt('أدخل رقم الهاتف الجديد:', phone);
+                
+                if(newName && newPhone) {
+                    contactItem.querySelector('h4').textContent = newName;
+                    contactItem.querySelector('p').textContent = newPhone;
+                }
+            });
+        });
+    </script>
+</body>
+</html>
